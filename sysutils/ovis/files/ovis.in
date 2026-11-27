@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+if [ -z "${HERDR_PLUGIN_CONFIG_DIR:-}" ]; then
+    HERDR_PLUGIN_CONFIG_DIR="${HOME}/.config/ovis"
+    [ -d "${HERDR_PLUGIN_CONFIG_DIR}" ] || [ ! -d "${HOME}/.config/herdr-web-ui" ] || HERDR_PLUGIN_CONFIG_DIR="${HOME}/.config/herdr-web-ui"
+    export HERDR_PLUGIN_CONFIG_DIR
+fi
+
+if [ -z "${HERDR_PLUGIN_STATE_DIR:-}" ]; then
+    HERDR_PLUGIN_STATE_DIR="${HOME}/.local/state/ovis"
+    [ -d "${HERDR_PLUGIN_STATE_DIR}" ] || [ ! -d "${HOME}/.local/state/herdr-web-ui" ] || HERDR_PLUGIN_STATE_DIR="${HOME}/.local/state/herdr-web-ui"
+    export HERDR_PLUGIN_STATE_DIR
+fi
+
+exec "%%PREFIX%%/libexec/ovis/ovis-server" plugin "$@"

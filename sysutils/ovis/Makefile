@@ -1,0 +1,107 @@
+PORTNAME=	ovis
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.5.12
+CATEGORIES=	sysutils
+
+MAINTAINER=	ahze@FreeBSD.org
+COMMENT=	Browser and phone client for herdr coding agent workspaces
+WWW=		https://github.com/devswha/ovis
+
+LICENSE=	MIT
+LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BUILD_DEPENDS=	bun:lang/bun
+RUN_DEPENDS=	herdr:sysutils/herdr
+
+USES=		cargo
+USE_GITHUB=	yes
+GH_ACCOUNT=	devswha
+
+CARGO_CARGOTOML=	${WRKSRC}/crates/pty-sidecar/Cargo.toml
+CARGO_CARGOLOCK=	${WRKSRC}/crates/pty-sidecar/Cargo.lock
+CARGO_INSTALL=		no
+CARGO_CRATES=	itoa-1.0.18 \
+		libc-0.2.191 \
+		memchr-2.8.3 \
+		proc-macro2-1.0.107 \
+		quote-1.0.47 \
+		serde-1.0.229 \
+		serde_core-1.0.229 \
+		serde_derive-1.0.229 \
+		serde_json-1.0.154 \
+		syn-3.0.9 \
+		unicode-ident-1.0.27 \
+		zmij-1.0.23
+
+SUB_FILES=	ovis
+
+BUN_ENV=	HOME=${WRKDIR}/bun-home \
+		BUN_INSTALL_CACHE_DIR=${WRKDIR}/bun-cache \
+		TMPDIR=${WRKDIR}/tmp
+
+# Do not strip ovis-server: bun build --compile appends its JS/bytecode payload
+# after the ELF image, and strip(1) would discard it.
+PLIST_FILES=	bin/ovis \
+		libexec/ovis/bin/ovis-pty-sidecar \
+		libexec/ovis/bin/ovis-pty-sidecar.json \
+		libexec/ovis/herdr-plugin.toml \
+		libexec/ovis/ovis-server
+
+post-build:
+	@${MKDIR} ${WRKDIR}/bun-home ${WRKDIR}/bun-cache ${WRKDIR}/tmp ${WRKDIR}/ovis-out
+	cd ${WRKSRC} && ${SETENV} ${BUN_ENV} ${LOCALBASE}/bin/bun install --frozen-lockfile
+	cd ${WRKSRC} && ${SETENV} ${BUN_ENV} ${LOCALBASE}/bin/bun run build
+	cd ${WRKSRC} && ${SETENV} ${BUN_ENV} ${LOCALBASE}/bin/bun -e ' \
+		import { readFileSync, mkdirSync, writeFileSync } from "node:fs"; \
+		import { join } from "node:path"; \
+		import { buildIntegration } from "./scripts/install-gjc-integration.ts"; \
+		const out = process.argv[1]; \
+		const statusline = Object.fromEntries( \
+			["statusline-context.ts", "statusline-capture.ts"] \
+				.map((n) => [n, readFileSync(join("server", n), "utf8")]) \
+		); \
+		const r = Bun.spawnSync([ \
+			process.execPath, "build", "--compile", "--minify", "--bytecode", \
+			"--format=esm", "--no-compile-autoload-bunfig", "--no-compile-autoload-dotenv", \
+			"--define", "OVIS_STATUSLINE_SOURCES=" + JSON.stringify(statusline), \
+			"server/main.ts", "server/file-worker.ts", "--outfile", join(out, "ovis-server"), \
+		], { stdin: "ignore", stdout: "inherit", stderr: "inherit" }); \
+		if (r.exitCode !== 0) process.exit(r.exitCode); \
+		mkdirSync(join(out, "integrations"), { recursive: true }); \
+		writeFileSync(join(out, "integrations", "gjc.js"), await buildIntegration("gjc", "bun")); \
+		writeFileSync(join(out, "integrations", "pi-ask.js"), await buildIntegration("pi-ask", "node")); \
+		for (const name of ["install-gjc-integration", "install-pi-integration"]) { \
+			const b = await Bun.build({ \
+				entrypoints: [join("scripts", name + ".ts")], \
+				target: "bun", format: "esm", \
+				outdir: join(out, "scripts"), naming: name + ".js", \
+			}); \
+			if (!b.success) { console.error(b.logs); process.exit(1); } \
+		} \
+	' ${WRKDIR}/ovis-out
+
+do-install:
+	${INSTALL_SCRIPT} ${WRKDIR}/ovis ${STAGEDIR}${PREFIX}/bin/ovis
+	@${MKDIR} ${STAGEDIR}${PREFIX}/libexec/ovis/bin \
+		${STAGEDIR}${PREFIX}/libexec/ovis/dist \
+		${STAGEDIR}${PREFIX}/libexec/ovis/integrations \
+		${STAGEDIR}${PREFIX}/libexec/ovis/scripts
+	${INSTALL_SCRIPT} ${WRKDIR}/ovis-out/ovis-server \
+		${STAGEDIR}${PREFIX}/libexec/ovis/ovis-server
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/ovis-pty-sidecar \
+		${STAGEDIR}${PREFIX}/libexec/ovis/bin/ovis-pty-sidecar
+	SHA=$$(${SHA256} -q ${STAGEDIR}${PREFIX}/libexec/ovis/bin/ovis-pty-sidecar) && \
+		${PRINTF} '{"crate":null,"sha256":"%s","version":"%s"}\n' "$$SHA" "${DISTVERSION}" \
+		> ${STAGEDIR}${PREFIX}/libexec/ovis/bin/ovis-pty-sidecar.json
+	${INSTALL_DATA} ${WRKSRC}/herdr-plugin.toml \
+		${STAGEDIR}${PREFIX}/libexec/ovis/herdr-plugin.toml
+	cd ${WRKSRC}/dist && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/libexec/ovis/dist
+	cd ${WRKDIR}/ovis-out/integrations && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/libexec/ovis/integrations
+	cd ${WRKDIR}/ovis-out/scripts && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/libexec/ovis/scripts
+
+post-install:
+	@cd ${STAGEDIR}${PREFIX} && \
+		${FIND} libexec/ovis/dist libexec/ovis/integrations libexec/ovis/scripts \
+		-type f | ${SORT} >> ${TMPPLIST}
+
+.include <bsd.port.mk>

@@ -1,0 +1,4 @@
+Ovis is an open-source browser and phone client for herdr. It connects to
+live herdr workspaces, panes, and coding agents (Claude Code, Codex, and
+others) with a chat view, real terminal attach via a native Rust PTY host,
+remote SSH support, and web push alerts.

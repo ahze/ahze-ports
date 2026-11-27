@@ -1,0 +1,5 @@
+herdr-reviewr is a terminal code-review pane for herdr. It displays
+syntax-highlighted diffs (uncommitted, branch, last turn, or commits),
+renders Markdown files, shows read-only PR details via gh, and lets you
+attach inline line comments and send them straight back to your coding
+agent pane.
