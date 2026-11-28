@@ -1,0 +1,7 @@
+CARGO_CRATES=	ab_glyph-0.2.32 \
+		ab_glyph_rasterizer-0.1.10 \
+		libc-0.2.190 \
+		owned_ttf_parser-0.25.1 \
+		ttf-parser-0.25.1 \
+		windows-link-0.2.1 \
+		windows-sys-0.61.2

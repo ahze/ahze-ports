@@ -1,0 +1,6 @@
+herdr-core (hc) is a headless terminal runtime that runs programs and AI
+coding agents in persistent terminals that stay alive after you detach.
+Agents can spawn other agents, send them input, inspect screen state, and
+wait on structured status transitions from the command line or over JSON-RPC,
+while users can attach to any live terminal and take over interactively.
+Terminal emulation is provided by the vendored libghostty-vt library.

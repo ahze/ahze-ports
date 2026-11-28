@@ -1,0 +1,3 @@
+Herdr plugin for commenting on terminal selections, reviewing Markdown
+documents, agent replies, and git diffs via plannotator-tui, and sending
+annotations back to your coding agent.

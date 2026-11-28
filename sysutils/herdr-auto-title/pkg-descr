@@ -1,0 +1,3 @@
+Automatically names Herdr tabs and panes from the active git branch,
+foreground process, and coding agent sessions including Claude Code,
+Codex, and Antigravity without LLM calls.

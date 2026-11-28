@@ -1,0 +1,3 @@
+tsk is a terminal task board and CLI shared between humans and coding
+agents, with a ratatui TUI board, quick capture popup, and Herdr plugin
+integration.

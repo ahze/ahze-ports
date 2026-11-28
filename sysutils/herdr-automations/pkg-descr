@@ -1,0 +1,3 @@
+Cron-scheduled YAML prompts that launch coding agents in fresh git
+worktrees or the repository root under Herdr, with a live status board
+pane and run history.
