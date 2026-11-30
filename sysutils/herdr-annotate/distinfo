@@ -1,4 +1,4 @@
-TIMESTAMP = 1795864176
+TIMESTAMP = 1796049907
 SHA256 (rust/crates/aho-corasick-1.1.5.crate) = c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
 SIZE (rust/crates/aho-corasick-1.1.5.crate) = 184315
 SHA256 (rust/crates/allocator-api2-0.2.21.crate) = 683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923
@@ -391,5 +391,5 @@ SHA256 (rust/crates/wit-bindgen-0.57.1.crate) = 1ebf944e87a7c253233ad6766e082e3c
 SIZE (rust/crates/wit-bindgen-0.57.1.crate) = 71227
 SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (plannotator-herdr-annotate-0.12.1-65eed2761187e4fe78f85d33d9120867e62c0531_GH0.tar.gz) = 1e7be57daf17a90a0e5bdaa6571627eec60866e8ce2e7878c1ad5b671bb756b0
-SIZE (plannotator-herdr-annotate-0.12.1-65eed2761187e4fe78f85d33d9120867e62c0531_GH0.tar.gz) = 1543473
+SHA256 (plannotator-herdr-annotate-0.13.1-12bbd87fabfcf8bd68f2db93ba332117782812f6_GH0.tar.gz) = d51fbd77cb235eb6de8f05290b68bf7f405970016b182a3e889ac42921fce031
+SIZE (plannotator-herdr-annotate-0.13.1-12bbd87fabfcf8bd68f2db93ba332117782812f6_GH0.tar.gz) = 1543466

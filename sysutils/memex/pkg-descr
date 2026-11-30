@@ -1,0 +1,6 @@
+Memex indexes and searches local coding-agent transcripts across Claude Code,
+Codex, Cursor, OpenCode, Antigravity, Pi, and other agents, with a terminal
+session desk, web UI, MCP server, and Herdr plugin for resuming sessions.
+
+Built with dynamic ONNX Runtime loading (`ort-load-dynamic`) targeting
+`/usr/local/lib/libonnxruntime.so`, overridable at runtime via `ORT_DYLIB_PATH`.

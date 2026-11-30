@@ -16,6 +16,7 @@ Personal local FreeBSD ports overlay for `herdr`, `herdr-core`, `ovis`, and Herd
 - `sysutils/herdr-agent-usage`: Credential-scoped AI usage and context monitor for `herdr`.
 - `sysutils/plannotator-tui`: Terminal TUI for annotating Markdown documents and git diffs.
 - `sysutils/herdr-annotate`: Terminal selection, document, and diff annotation plugin for `herdr`.
+- `sysutils/memex`: Transcript search and session desk plugin for `herdr`.
 
 ## Maintenance Workflow
 
