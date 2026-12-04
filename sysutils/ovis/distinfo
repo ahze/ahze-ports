@@ -1,4 +1,4 @@
-TIMESTAMP = 1795859125
+TIMESTAMP = 1796425120
 SHA256 (rust/crates/itoa-1.0.18.crate) = 8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682
 SIZE (rust/crates/itoa-1.0.18.crate) = 15935
 SHA256 (rust/crates/libc-0.2.191.crate) = 65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a
@@ -23,5 +23,5 @@ SHA256 (rust/crates/unicode-ident-1.0.27.crate) = a2c754d6c33795a1c324727428e5a7
 SIZE (rust/crates/unicode-ident-1.0.27.crate) = 48807
 SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (devswha-ovis-v0.5.13_GH0.tar.gz) = 473e6b8a6292556b3acae646ada43dca0ef3f3d5e4024a0cecd46aed89891dc2
-SIZE (devswha-ovis-v0.5.13_GH0.tar.gz) = 57599034
+SHA256 (devswha-ovis-v0.5.15_GH0.tar.gz) = d2c3fce7c6c394e96e0e4d44b38c06e14e721923c5297aa020c9965a33ab3801
+SIZE (devswha-ovis-v0.5.15_GH0.tar.gz) = 53340916

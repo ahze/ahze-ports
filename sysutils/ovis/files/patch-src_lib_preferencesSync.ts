@@ -1,15 +1,14 @@
---- src/lib/preferencesSync.ts.orig	2026-11-28 00:00:00 UTC
+--- src/lib/preferencesSync.ts.orig	2026-12-04 22:55:00 UTC
 +++ src/lib/preferencesSync.ts
-@@ -8,7 +8,7 @@ import { mirrorPalette, SHARED_SETTING_KEYS, type PreferencesChange, type Prefe
- import { ApiError, fetchPreferences, PreferencesConflictError, savePreferences } from "./api.ts";
+@@ -9,5 +9,5 @@ import { rebasePreferenceList } from "./preferencesLis
  import { rebasePreferenceList } from "./preferencesList.ts";
  import { DEFAULT_THEME } from "./themes.ts";
 -import { sanitizeSettings, sharedSettings, useSettings, type Settings } from "./settings.ts";
 +import { DEFAULT_SETTINGS, sanitizeSettings, sharedSettings, useSettings, type Settings } from "./settings.ts";
  import { currentPaneMutes, setPaneMutes, subscribePaneMutes } from "./paneMutes.ts";
  import { currentSidebarPins, loadSharedPins, saveSharedPins, setSidebarPins, subscribeSidebarPins } from "./sidebarPins.ts";
- import { attachmentTabLabel, currentTabLabels, setTabLabels, subscribeTabLabels } from "./tabLabels.ts";
-@@ -284,7 +284,13 @@ export function usePreferencesSync(enabled: boolean): PreferencesSync {
+@@ -308,7 +308,13 @@ export function usePreferencesSync(enabled: boolean):
+     if (before && !loadedRef.current && remote.revision <= before.revision) {
        for (const [key, value] of Object.entries(before.settings)) {
          if (same(local.settings[key as SharedSettingKey], value)) delete base.current.settings[key as SharedSettingKey];
        }
@@ -22,4 +21,3 @@
 +    }
      revision.current = remote.revision;
      const kept = stored.current;
-     const startedOver = kept !== null && (remote.revision < kept.revision || (kept.stateId !== undefined && remote.state_id !== undefined && remote.state_id !== kept.stateId));

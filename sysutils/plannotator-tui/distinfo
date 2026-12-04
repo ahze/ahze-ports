@@ -1,4 +1,4 @@
-TIMESTAMP = 1796247607
+TIMESTAMP = 1796425104
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/ahash-0.8.12.crate) = 5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75
@@ -613,5 +613,5 @@ SHA256 (rust/crates/zlib-rs-0.6.8.crate) = b268e58e7c693d7c271f93ffc4ba3b3804125
 SIZE (rust/crates/zlib-rs-0.6.8.crate) = 215857
 SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (plannotator-plannotator-tui-v0.18.0_GH0.tar.gz) = 9a0ffc2cae2fe1f8d3410b009eec88a01dbadb4ce33e45a2cf79e719b7b3bc96
-SIZE (plannotator-plannotator-tui-v0.18.0_GH0.tar.gz) = 1882642
+SHA256 (plannotator-plannotator-tui-v0.18.1_GH0.tar.gz) = c260fa8b07e20edb002efbc7a25ff8ae7d8328f8a92f12a7c89fb3c480d3219e
+SIZE (plannotator-plannotator-tui-v0.18.1_GH0.tar.gz) = 1889427

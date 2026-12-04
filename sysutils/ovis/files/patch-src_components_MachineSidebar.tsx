@@ -1,6 +1,7 @@
---- src/components/MachineSidebar.tsx.orig	2026-11-28 00:00:00 UTC
+--- src/components/MachineSidebar.tsx.orig	2026-12-04 22:55:00 UTC
 +++ src/components/MachineSidebar.tsx
-@@ -115,21 +115,29 @@ export function MachineSidebar(props: Props) {
+@@ -128,4 +128,12 @@ export function MachineSidebar(props: Props) {
+     if (branches.size === 0) next.delete(machineId); else next.set(machineId, branches);
      return next;
    }), []);
 -  const loneHost = props.machines.length === 1 && props.machines[0]!.kind === "local" ? props.machines[0]!.id : null;
@@ -13,17 +14,28 @@
 +    [props.machines],
 +  );
 +  const loneHost = visibleMachines.length === 1 && visibleMachines[0]!.kind === "local" ? visibleMachines[0]!.id : null;
-
-   const exitToPcs = useMemo(() => pcListExit({ nativeApp: inNativeApp(), relayShell: shellMode() === "relay", pathname: window.location.pathname }), []);
-   const drawerWidth = useMediaQuery(DRAWER_QUERY);
-   const pagePcs = useShellPcs(exitToPcs === "shell", drawerWidth ? props.drawerOpen === true : true);
-   const listedPcs = props.allMachines ?? props.machines;
-   const [accountRows, setAccountRows] = useState<readonly string[]>([]);
-   const shellPcs = useMemo(() => ({ ...pagePcs, pcs: unlistedShellPcs(pagePcs.pcs, listedPcs, accountRows) }), [pagePcs, listedPcs, accountRows]);
+@@ -168,24 +176,24 @@ export function MachineSidebar(props: Props) {
+     status: new Map([...(keyPcs?.status ?? []), ...ownStatus]),
+     recheck: (serverId: string) => { if (keyPcs && byKey.has(serverId)) keyPcs.recheck(serverId); else pagePcs.recheck(serverId); },
+   };
+-  const [offMachines, otherMachines] = splitPcRows(props.machines, (machine) => machineAway(machine) !== null);
++  const [offMachines, otherMachines] = splitPcRows(visibleMachines, (machine) => machineAway(machine) !== null);
+   const [offLinks, otherLinks] = splitPcRows(shellPcs.pcs, (pc) => shellPcOff(shellPcs.status.get(pc.server_id)));
+   const offCount = offMachines.length + offLinks.length;
+   const [offOpen, setOffOpen] = useState(false);
    // the account's rows stand in for this device's own links while those PCs are added: they open them as the links do
    const ownLinks = useMemo(() => new Set(pagePcs.pcs.map((pc) => pc.server_id)), [pagePcs.pcs]);
+   // two PCs of one name, among the PCs this list draws, are told apart by the start of their relay IDs
+   const tails = useMemo(() => nameTails([
+-    ...props.machines.map((machine) => ({ key: machine.id, name: machine.name, serverId: machine.relay?.server_id ?? machine.server_id })),
++    ...visibleMachines.map((machine) => ({ key: machine.id, name: machine.name, serverId: machine.relay?.server_id ?? machine.server_id })),
+     ...shellPcs.pcs.map((pc) => ({ key: `pc:${pc.server_id}`, name: pc.name ?? "", serverId: pc.server_id })),
+     ...accountShown.map((pc) => ({ key: `pc:${pc.server_id}`, name: pc.name, serverId: pc.server_id })),
+-  ]), [props.machines, shellPcs.pcs, accountShown]);
++  ]), [visibleMachines, shellPcs.pcs, accountShown]);
    // the lone host goes unnamed only while it is drawn without its header: beside other PCs its name is shown, and found
-   const headerless = loneHost !== null && shellPcs.pcs.length === 0;
+   // a lost carrier is told on the PC's row, so the lone PC keeps it while it lasts
+   const headerless = loneHost !== null && shellPcs.pcs.length === 0 && !props.carrierLost;
    const unnamed = useMemo(() => new Set(headerless ? [loneHost] : []), [headerless, loneHost]);
 -  const filter = useMemo(() => sidebarFilter(query, props.machines, { machineId: props.selectedMachineId, paneId: props.selectedPaneId }, t, branchLabels, unnamed), [query, props.machines, props.selectedMachineId, props.selectedPaneId, t, branchLabels, unnamed]);
 +  const filter = useMemo(() => sidebarFilter(query, visibleMachines, { machineId: props.selectedMachineId, paneId: props.selectedPaneId }, t, branchLabels, unnamed), [query, visibleMachines, props.selectedMachineId, props.selectedPaneId, t, branchLabels, unnamed]);
@@ -31,17 +43,38 @@
    // the field offers the labels the rows show, as the browser's own suggestions: nothing typed is kept
 -  const suggestions = useMemo(() => filterSuggestions(props.machines, branchLabels, unnamed), [props.machines, branchLabels, unnamed]);
 +  const suggestions = useMemo(() => filterSuggestions(visibleMachines, branchLabels, unnamed), [visibleMachines, branchLabels, unnamed]);
-   const { settings } = useSettings();
-   const shell = useRef<HTMLDivElement>(null);
-@@ -255,27 +263,49 @@ export function MachineSidebar(props: Props) {
+   const { settings, update: updateSettings } = useSettings();
+@@ -355,20 +363,20 @@ export function MachineSidebar(props: Props) {
+   };
    useEffect(() => { if (!drawerOpen) { setQuery(""); setFilterAsked(false); } }, [drawerOpen]);
    const loadingWords = useAnnouncedText(props.machines.length === 0 ? t("Loading PCs…") : null);
 -  const unanswered = props.machines.some((machine) => machine.snapshot === null);
--  const noMatchWords = useAnnouncedText(filter.active && filter.matches === 0 && props.machines.length > 0 ? `${t(unanswered ? "No workspaces or agents match on the PCs that answered" : "No workspaces or agents match")}\n${t("Try other words, or clear the filter.")}` : null);
--  const agentList = <AgentSidebar key="agents" foldRequest={agentsFold} listId={agentsListId} machines={props.machines} selectedMachineId={props.selectedMachineId} selectedPaneId={props.selectedPaneId} stateWord={(machine) => t(STATE_WORD[machine.state])} watching={props.watching} onSelect={props.onSelect} />;
 +  const unanswered = visibleMachines.some((machine) => machine.snapshot === null);
-+  const noMatchWords = useAnnouncedText(filter.active && filter.matches === 0 && visibleMachines.length > 0 ? `${t(unanswered ? "No workspaces or agents match on the PCs that answered" : "No workspaces or agents match")}\n${t("Try other words, or clear the filter.")}` : null);
-+  const agentList = <AgentSidebar key="agents" foldRequest={agentsFold} listId={agentsListId} machines={visibleMachines} selectedMachineId={props.selectedMachineId} selectedPaneId={props.selectedPaneId} stateWord={(machine) => t(STATE_WORD[machine.state])} watching={props.watching} onSelect={props.onSelect} />;
+   // the switch atop the sidebar, when Settings → Appearance turns it on (DESIGN.md): both lists as before, or one of them
+   // alone at full height; null while it is off
+   const lists = shownSidebarLists(settings);
+   const agentsOnly = lists === "agents";
+   const workspacesOnly = lists === "workspaces";
+   // the + opens the new-tab dialog for the open agent's workspace, the same target as that workspace row's New tab with agent… (explicit,
+   // so it also works while the inbox is shown): none while nothing on a connected PC is open, or the device only watches
+-  const openMachine = props.machines.find((machine) => machine.id === props.selectedMachineId);
++  const openMachine = visibleMachines.find((machine) => machine.id === props.selectedMachineId);
+   const openPane = (openMachine?.snapshot?.panes ?? []).find((pane) => pane.pane_id === props.selectedPaneId);
+   const newAgentBlocked = props.watching === true || openPane === undefined || openMachine?.state !== "connected" || openMachine.view_only === true;
+   // Agents alone keeps nothing when no agent matched, even if a workspace with no agent did (the open one stays shown)
+-  const keptNothing = agentsOnly ? props.machines.every((machine) => sidebarAgents(machine.snapshot).every((entry) => machineFilter(filter, machine.id)?.matchedPanes.has(entry.pane.pane_id) !== true)) : filter.matches === 0;
+-  const noMatchWords = useAnnouncedText(filter.active && keptNothing && props.machines.length > 0 ? `${t(agentsOnly ? (unanswered ? "No agents match on the PCs that answered" : "No agents match") : unanswered ? "No workspaces or agents match on the PCs that answered" : "No workspaces or agents match")}\n${t("Try other words, or clear the filter.")}` : null);
+-  const agentCount = props.machines.reduce((count, machine) => count + sidebarAgents(machine.snapshot).length, 0);
++  const keptNothing = agentsOnly ? visibleMachines.every((machine) => sidebarAgents(machine.snapshot).every((entry) => machineFilter(filter, machine.id)?.matchedPanes.has(entry.pane.pane_id) !== true)) : filter.matches === 0;
++  const noMatchWords = useAnnouncedText(filter.active && keptNothing && visibleMachines.length > 0 ? `${t(agentsOnly ? (unanswered ? "No agents match on the PCs that answered" : "No agents match") : unanswered ? "No workspaces or agents match on the PCs that answered" : "No workspaces or agents match")}\n${t("Try other words, or clear the filter.")}` : null);
++  const agentCount = visibleMachines.reduce((count, machine) => count + sidebarAgents(machine.snapshot).length, 0);
+   // a filter reaches into the fold: a PC that is off and matches shows, and the filter hides the rest as anywhere else
+   const offShown = offOpen || filter.active;
+@@ -398,5 +406,12 @@ export function MachineSidebar(props: Props) {
+   ];
+   const listChoices = [["all", t("All")], ["workspaces", t("Workspaces|sidebar lists")], ["agents", t("Agents")]] as const;
+-  const agentList = <AgentSidebar key="agents" foldRequest={agentsFold} listId={agentsListId} machines={props.machines} selectedMachineId={props.selectedMachineId} selectedPaneId={props.selectedPaneId} stateWord={(machine) => t(STATE_WORD[machine.state])} watching={props.watching} onSelect={props.onSelect} tabActions={props.actions} appLayout={props.appLayout} alone={agentsOnly} />;
++  const agentList = <AgentSidebar key="agents" foldRequest={agentsFold} listId={agentsListId} machines={visibleMachines} selectedMachineId={props.selectedMachineId} selectedPaneId={props.selectedPaneId} stateWord={(machine) => t(STATE_WORD[machine.state])} watching={props.watching} onSelect={props.onSelect} tabActions={props.actions} appLayout={props.appLayout} alone={agentsOnly} />;
 +  const offlineRecheck = useRecheck(
 +    "offline-pcs",
 +    async () => {
@@ -49,26 +82,23 @@
 +    },
 +    offlineMachines.length > 0,
 +  );
-   return <SidebarActivityProvider value={activity}><SidebarFilterProvider value={filterView}><div ref={shell} className={`sidebar-shell${order === "agents" ? " is-agents-first" : ""}`} onBlur={onSidebarBlur} onKeyDown={stepRows}>
-     {filterShown && <div className="sidebar-filter" role="search" aria-label={t("Filter workspaces and agents")}>
-       <Search className="sidebar-filter-glass" aria-hidden="true" />
-       <input ref={filterInput} id={filterId} className="input sidebar-filter-input" type="search" value={query} aria-label={t("Filter workspaces and agents")} placeholder={t("Filter workspaces and agents")} list={suggestionsId} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint="search" onChange={(event) => setQuery(event.target.value)} onKeyDown={onFilterKeyDown} />
-       <datalist id={suggestionsId}>{suggestions.map((label) => <option key={label} value={label} />)}</datalist>
-       {query !== "" ? <button type="button" className="sidebar-filter-clear" aria-label={t("Clear filter")} title={t("Clear filter")} onClick={clearFilter}><X aria-hidden="true" /></button>
-         : closable && <button type="button" className="sidebar-filter-clear" aria-label={t("Close filter")} title={t("Close filter")} onClick={closeFilter}><X aria-hidden="true" /></button>}
-     </div>}
-     {settings.agentGroups && agentList}
-     {settings.agentGroups && <SidebarSplit shell={shell} order={order} split={splits[order]} controls={agentsListId} onSplit={changeSplit} onFold={foldSections} />}
+   return <SidebarActivityProvider value={activity}><SidebarFilterProvider value={filterView}><div ref={shell} className={`sidebar-shell${agentsOnly ? " is-agents-only" : workspacesOnly ? " is-workspaces-only" : order === "agents" ? " is-agents-first" : ""}${hideAgentsList ? " is-agents-list-hidden" : ""}`} onBlur={onSidebarBlur} onKeyDown={stepRows}>
+     {lists !== null && <div className="sidebar-lists">
+@@ -423,16 +438,31 @@ export function MachineSidebar(props: Props) {
+     {agentsOnly && keyPcs?.signInAgain && <DesktopSignInAgain key={keyPcs.signInAgain.sign_in_id} session={keyPcs.signInAgain} />}
+     {/* a PC waiting for its first Connect has no notice but its row's (machineNotice.ts), out of sight here: it stands above the agents */}
+-    {agentsOnly && props.machines.filter((machine) => machine.action_required === "connect").map((machine) => <section key={machine.id} className="sidebar-alone-pc" aria-label={machine.name}>
++    {agentsOnly && visibleMachines.filter((machine) => machine.action_required === "connect").map((machine) => <section key={machine.id} className="sidebar-alone-pc" aria-label={machine.name}>
+       <p className="sidebar-alone-pc-name">{machine.name}</p>
+       <MachineActionNotice machine={machine} onSetup={props.onSetup} />
+     </section>)}
+     {!hideAgentsList && (settings.agentGroups || agentsOnly) && !workspacesOnly && agentList}
+     {!hideAgentsList && settings.agentGroups && !workspacesOnly && !agentsOnly && <SidebarSplit shell={shell} order={order} split={splits[order]} controls={agentsListId} onSplit={changeSplit} onFold={foldSections} />}
      <section className="pcs-sidebar" aria-label={t("PCs")}>
        <div ref={machineList} className="machine-list" id={listId} aria-label={t("PCs and workspaces")}>
          <p className={noMatchWords === null ? "visually-hidden" : "tree-state sidebar-filter-empty"} role="status">{noMatchWords}</p>
--        {props.machines.map((machine) => <MachineGroup key={machine.id} {...props} watching={props.watching || machine.view_only === true} machine={machine} headerless={headerless && machine.id === loneHost} canHide={canHideMachine(roster, hiddenIds, machine.id)} onHide={() => hideMachine(machine.id)} />)}
-+        {visibleMachines.map((machine) => <MachineGroup key={machine.id} {...props} watching={props.watching || machine.view_only === true} machine={machine} headerless={headerless && machine.id === loneHost} canHide={canHideMachine(roster, hiddenIds, machine.id)} onHide={() => hideMachine(machine.id)} />)}
-         {/* a driving window on any PC, the phone app and the hosted shell too: the account's PCs this PC does not list yet, added to it one by one */}
-         {!props.watching && <SidebarAccountPcs machines={roster} hidden={filter.active} onAdded={props.actions.connectPc} onListed={setAccountRows} openable={ownLinks} />}
-         <p className={loadingWords === null ? "visually-hidden" : "tree-state"} role="status">{loadingWords}</p>
-         {/* the hosted app on a PC's page: the other PCs this device opens, a tap away (ShellPcs.tsx) */}
-         {exitToPcs === "shell" && <ShellPcs {...shellPcs} />}
+         {pcRows}
+         {ownMenu.stopError !== null && <p className="sidebar-inline-error" role="alert">{ownMenu.stopError}</p>}
 +        {!props.watching && offlineMachines.length > 0 && !filter.active && (
 +          <div className="machine-offline-retry">
 +            <button
@@ -86,4 +116,4 @@
 +        )}
        </div>
        {/* part of the PC section, so the split below measures it with the PCs (SidebarSplit.tsx) */}
-       {props.afterPcs}
+       {!agentsOnly && props.afterPcs}

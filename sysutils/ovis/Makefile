@@ -1,7 +1,6 @@
 PORTNAME=	ovis
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.13
-PORTREVISION=	1
+DISTVERSION=	0.5.15
 CATEGORIES=	sysutils
 
 MAINTAINER=	ahze@FreeBSD.org
@@ -76,6 +75,7 @@ post-build:
 				entrypoints: [join("scripts", name + ".ts")], \
 				target: "bun", format: "esm", \
 				outdir: join(out, "scripts"), naming: name + ".js", \
+				external: ["@earendil-works/pi-ai"], \
 			}); \
 			if (!b.success) { console.error(b.logs); process.exit(1); } \
 		} \

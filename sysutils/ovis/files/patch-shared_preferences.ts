@@ -1,9 +1,10 @@
---- shared/preferences.ts.orig	2026-11-28 00:00:00 UTC
+--- shared/preferences.ts.orig	2026-12-04 22:55:00 UTC
 +++ shared/preferences.ts
-@@ -13,5 +13,12 @@ export const SHARED_SETTING_KEYS = [
+@@ -13,6 +13,13 @@ export const SHARED_SETTING_KEYS = [
    "usageGlance", "usageOrder", "usageHidden", "claudeLaunchMode", "codexLaunchMode",
    "claudeLaunchModel", "claudeLaunchEffort", "codexLaunchModel", "codexLaunchEffort", "agentBrowserTools",
-   "builtInBrowser", "browserBlockedSites", "agentHarnessTool",
+   "builtInBrowser", "browserBlockedSites", "agentBrowser", "agentHarnessTool", "piApprovals", "agentPermissions", "agentModels",
+   "restoreLostScreen",
 +  "defaultView", "herdrPrefixKeys", "shortcutOverrides", "suggestionChip",
 +  "density", "statusIndicators", "sidebarFilter", "sidebarContext", "foldHelpers", "sidebarAgentTree", "sidebarBackgroundWorkspaces",
 +  "pcLoad", "agentGroups", "agentGroupSort",
