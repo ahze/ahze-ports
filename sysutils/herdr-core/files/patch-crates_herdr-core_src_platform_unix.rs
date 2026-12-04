@@ -1,6 +1,7 @@
---- crates/herdr-core/src/platform/unix.rs.orig	2026-11-12 21:20:20 UTC
+--- crates/herdr-core/src/platform/unix.rs.orig	2026-12-02 21:30:00 UTC
 +++ crates/herdr-core/src/platform/unix.rs
-@@ -158,6 +158,6 @@ pub fn rename_noreplace(from: &Path, to: &Path) -> io:
+@@ -213,7 +213,7 @@ pub fn rename_noreplace(from: &Path, to: &Path) -> io:
+     use std::os::unix::ffi::OsStrExt;
      let from = CString::new(from.as_os_str().as_bytes())?;
      let to = CString::new(to.as_os_str().as_bytes())?;
 -    #[cfg(not(target_os = "macos"))]
@@ -8,7 +9,7 @@
      let result = unsafe {
          libc::syscall(
              libc::SYS_renameat2,
-@@ -168,6 +168,16 @@ pub fn rename_noreplace(from: &Path, to: &Path) -> io:
+@@ -224,6 +224,16 @@ pub fn rename_noreplace(from: &Path, to: &Path) -> io:
              libc::RENAME_NOREPLACE,
          )
      };
@@ -25,7 +26,7 @@
      #[cfg(target_os = "macos")]
      let result = unsafe { libc::renamex_np(from.as_ptr(), to.as_ptr(), libc::RENAME_EXCL) };
      if result == 0 { Ok(()) } else { Err(io::Error::last_os_error()) }
-@@ -325,7 +325,7 @@ fn socket_is_live(path: &Path, abstract_socket: bool) 
+@@ -412,7 +422,7 @@ fn socket_is_live(path: &Path, abstract_socket: bool)
      let length =
          (std::mem::offset_of!(libc::sockaddr_un, sun_path) + prefix + name.len() + usize::from(!abstract_socket))
              as libc::socklen_t;
@@ -34,7 +35,7 @@
      {
          address.sun_len = length as u8;
      }
-@@ -503,7 +503,8 @@ pub async fn exited(child: &mut tokio::process::Child)
+@@ -590,7 +600,8 @@ pub async fn exited(child: &mut tokio::process::Child)
      let _ = tokio::task::spawn_blocking(move || {
          loop {
              let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
@@ -44,7 +45,7 @@
              if done || io::Error::last_os_error().raw_os_error() != Some(libc::EINTR) {
                  return;
              }
-@@ -603,8 +604,21 @@ pub fn boot_id() -> io::Result<Option<String>> {
+@@ -690,8 +701,21 @@ pub fn boot_id() -> io::Result<Option<String>> {
          }
          Ok(Some(value.into()))
      }
@@ -67,7 +68,7 @@
          let value = std::fs::read_to_string("/proc/sys/kernel/random/boot_id")?;
          let value = value.trim();
          if value.is_empty() {
-@@ -744,14 +758,19 @@ impl Pty {
+@@ -836,7 +860,12 @@ impl Pty {
  
      /// The process group in the foreground (a shell's job), or -1.
      pub fn foreground(&self) -> i32 {
@@ -81,11 +82,21 @@
      }
  
      /// The program's group, plus whatever group is in the foreground.
-     pub fn signal(&self, pid: u32, signal: i32) {
+@@ -845,7 +874,7 @@ impl Pty {
+         // Read the foreground group before signaling the session leader: an
+         // interactive shell handling SIGHUP reclaims the PTY via TIOCSPGRP
+         // before exiting. Only the current foreground group is escalated.
+-        let fg = unsafe { libc::tcgetpgrp(self.master.as_raw_fd()) };
 +        let fg = self.foreground();
-         unsafe {
-             libc::killpg(pid as i32, signal);
--            let fg = libc::tcgetpgrp(self.master.as_raw_fd());
-             if fg > 0 && fg != pid as i32 {
-                 libc::killpg(fg, signal);
-             }
+         if fg > 0 && fg != sid {
+             self.signaled_foreground.store(fg, Ordering::Relaxed);
+         }
+@@ -870,7 +899,7 @@ impl Pty {
+         // master reader sees EOF (`!still_open`) even while that stopped job
+         // is still alive; still wake the foreground group we signaled.
+         let candidates = if still_open {
+-            [sid, unsafe { libc::tcgetpgrp(self.master.as_raw_fd()) }, signaled_fg]
++            [sid, self.foreground(), signaled_fg]
+         } else {
+             [0, 0, signaled_fg]
+         };

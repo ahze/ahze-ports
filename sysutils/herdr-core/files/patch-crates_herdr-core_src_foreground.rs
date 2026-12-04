@@ -1,6 +1,6 @@
---- crates/herdr-core/src/foreground.rs.orig	2026-11-12 21:20:20 UTC
+--- crates/herdr-core/src/foreground.rs.orig	2026-12-02 21:30:00 UTC
 +++ crates/herdr-core/src/foreground.rs
-@@ -140,6 +140,67 @@ pub fn procargs(pid: i32) -> Option<(Vec<String>, Vec<
+@@ -156,6 +156,75 @@ pub fn procargs(pid: i32) -> Option<(Vec<String>, Vec<
      Some((argv, rest.to_vec()))
  }
  
@@ -30,6 +30,23 @@
 +}
 +
 +#[cfg(target_os = "freebsd")]
++pub(crate) fn process_cwd(pid: i32) -> Option<String> {
++    if pid <= 0 {
++        return None;
++    }
++    let cwd_buf = sysctl_bytes(&[libc::CTL_KERN, libc::KERN_PROC, libc::KERN_PROC_CWD, pid])?;
++    if cwd_buf.len() < std::mem::size_of::<libc::kinfo_file>() {
++        return None;
++    }
++    let kf: libc::kinfo_file = unsafe { std::ptr::read_unaligned(cwd_buf.as_ptr().cast()) };
++    let path: Vec<u8> = kf.kf_path.iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
++    if path.is_empty() {
++        return None;
++    }
++    Some(String::from_utf8_lossy(&path).into_owned())
++}
++
++#[cfg(target_os = "freebsd")]
 +pub fn about(pid: i32) -> Option<Foreground> {
 +    if pid <= 0 {
 +        return None;
@@ -52,16 +69,7 @@
 +        .filter(|a| !a.is_empty())
 +        .map(|a| String::from_utf8_lossy(a).into_owned())
 +        .collect();
-+    let cwd_buf = sysctl_bytes(&[libc::CTL_KERN, libc::KERN_PROC, libc::KERN_PROC_CWD, pid])?;
-+    if cwd_buf.len() < std::mem::size_of::<libc::kinfo_file>() {
-+        return None;
-+    }
-+    let kf: libc::kinfo_file = unsafe { std::ptr::read_unaligned(cwd_buf.as_ptr().cast()) };
-+    let path: Vec<u8> = kf.kf_path.iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
-+    if path.is_empty() {
-+        return None;
-+    }
-+    let cwd = String::from_utf8_lossy(&path).into_owned();
++    let cwd = process_cwd(pid)?;
 +    Some(Foreground { pid, name, argv, cwd })
 +}
 +
