@@ -60,7 +60,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		derive_more-impl-2.1.1 \
 		diff-0.1.13 \
 		diffs-fancy-regex-0.1.0 \
-		diffs-rs-0.2.6 \
+		diffs-rs-0.2.9 \
 		diffs-syntect-0.1.0 \
 		diffs-two-face-0.1.0 \
 		digest-0.10.7 \
