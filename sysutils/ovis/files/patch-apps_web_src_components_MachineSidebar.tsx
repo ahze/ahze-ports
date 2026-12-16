@@ -1,6 +1,6 @@
---- src/components/MachineSidebar.tsx.orig	2026-12-11 23:35:00 UTC
-+++ src/components/MachineSidebar.tsx
-@@ -120,7 +120,15 @@ export function MachineSidebar(props: Props) {
+--- apps/web/src/components/MachineSidebar.tsx.orig	2026-12-16 04:55:00 UTC
++++ apps/web/src/components/MachineSidebar.tsx
+@@ -134,7 +134,15 @@ export function MachineSidebar(props: Props) {
      if (branches.size === 0) next.delete(machineId); else next.set(machineId, branches);
      return next;
    }), []);
@@ -14,10 +14,10 @@
 +    [props.machines],
 +  );
 +  const loneHost = visibleMachines.length === 1 && visibleMachines[0]!.kind === "local" ? visibleMachines[0]!.id : null;
-
+ 
    const [addExit] = useState(() => addPcExit({ nativeApp: inNativeApp(), relayShell: shellMode() === "relay", pathname: window.location.pathname }));
    const page = usePagePcs();
-@@ -145,26 +153,26 @@ export function MachineSidebar(props: Props) {
+@@ -159,25 +167,25 @@ export function MachineSidebar(props: Props) {
      }));
    });
    const { rowOf: linkRow, ...shellPcs } = useLinkPcs(listedPcs);
@@ -40,22 +40,20 @@
    const unnamed = useMemo(() => new Set(headerless ? [loneHost] : []), [headerless, loneHost]);
    const { settings, update: updateSettings } = useSettings();
    const agentTree = showsWorkspaceTree(settings);
--  const filter = useMemo(() => sidebarFilter(query, props.machines, { machineId: props.selectedMachineId, paneId: props.selectedPaneId }, t, branchLabels, unnamed, agentTree), [query, props.machines, props.selectedMachineId, props.selectedPaneId, t, branchLabels, unnamed, agentTree]);
-+  const filter = useMemo(() => sidebarFilter(query, visibleMachines, { machineId: props.selectedMachineId, paneId: props.selectedPaneId }, t, branchLabels, unnamed, agentTree), [query, visibleMachines, props.selectedMachineId, props.selectedPaneId, t, branchLabels, unnamed, agentTree]);
+   const firstLines = useSyncExternalStore(subscribeTabLabels, shownTabLabels, shownTabLabels);
+   const autoLabels = settings.autoTabNames ? firstLines : EMPTY_TAB_LABELS;
+-  const searched = useRosterMachines(props.machines, query !== "");
++  const searched = useRosterMachines(visibleMachines, query !== "");
+   const filter = useMemo(() => sidebarFilter(query, searched, { machineId: props.selectedMachineId, paneId: props.selectedPaneId }, t, branchLabels, unnamed, agentTree, autoLabels), [query, searched, props.selectedMachineId, props.selectedPaneId, t, branchLabels, unnamed, agentTree, autoLabels]);
    const filterView = useMemo(() => ({ filter, reportBranches }), [filter, reportBranches]);
-   // the field offers the labels the rows show, as the browser's own suggestions: nothing typed is kept
--  const suggestions = useMemo(() => filterSuggestions(props.machines, branchLabels, unnamed, agentTree), [props.machines, branchLabels, unnamed, agentTree]);
-+  const suggestions = useMemo(() => filterSuggestions(visibleMachines, branchLabels, unnamed, agentTree), [visibleMachines, branchLabels, unnamed, agentTree]);
    const shell = useRef<HTMLDivElement>(null);
-   const [filterAsked, setFilterAsked] = useState(false);
-   const closable = !settings.sidebarFilter && filterAsked;
-@@ -332,21 +340,21 @@ export function MachineSidebar(props: Props) {
+@@ -347,21 +355,21 @@ export function MachineSidebar(props: Props) {
    };
    useEffect(() => { if (!drawerOpen) { setQuery(""); setFilterAsked(false); } }, [drawerOpen]);
    const loadingWords = useAnnouncedText(props.machines.length === 0 ? t("Loading PCs…") : null);
 -  const unanswered = props.machines.some((machine) => machine.snapshot === null);
 +  const unanswered = visibleMachines.some((machine) => machine.snapshot === null);
-   // the switch atop the sidebar, when Settings → Appearance turns it on (DESIGN.md): both lists as before, or one of them
+   // the switch atop the sidebar, when Settings → Appearance turns it on: both lists as before, or one of them
    // alone at full height; null while it is off
    const lists = shownSidebarLists(settings);
    const agentsOnly = lists === "agents";
@@ -76,7 +74,7 @@
    // a filter reaches into the fold: a PC that is off and matches shows, and the filter hides the rest as anywhere else
    const offShown = offOpen || filter.active;
    // another PC the page opens itself is driven or watched as that PC admitted this device, whatever the page's PC did
-@@ -374,7 +382,14 @@ export function MachineSidebar(props: Props) {
+@@ -397,7 +405,14 @@ export function MachineSidebar(props: Props) {
      </button>,
    ];
    const listChoices = [["all", t("All")], ["workspaces", t("Workspaces|sidebar lists")], ["agents", t("Agents")]] as const;
@@ -92,19 +90,21 @@
    return <SidebarActivityProvider value={activity}><SidebarFilterProvider value={filterView}><div ref={shell} className={`sidebar-shell${agentsOnly ? " is-agents-only" : workspacesOnly ? " is-workspaces-only" : order === "agents" ? " is-agents-first" : ""}${hideAgentsList ? " is-agents-list-hidden" : ""}`} onBlur={onSidebarBlur} onKeyDown={stepRows}>
      {lists !== null && <div className="sidebar-lists">
        <div className="sidebar-lists-options" role="group" aria-label={t("Sidebar lists")}>
-@@ -399,7 +414,7 @@ export function MachineSidebar(props: Props) {
+@@ -422,15 +437,30 @@ export function MachineSidebar(props: Props) {
      {agentsOnly && <p className={noMatchWords === null ? "visually-hidden" : "tree-state sidebar-filter-empty"} role="status">{noMatchWords}</p>}
-     {agentsOnly && keyPcs?.signInAgain && <DesktopSignInAgain key={keyPcs.signInAgain.sign_in_id} session={keyPcs.signInAgain} />}
+     {agentsOnly && signInNotice}
      {/* a PC waiting for its first Connect has no notice but its row's (machineNotice.ts), out of sight here: it stands above the agents */}
 -    {agentsOnly && props.machines.filter((machine) => machine.action_required === "connect").map((machine) => <section key={machine.id} className="sidebar-alone-pc" aria-label={machine.name}>
 +    {agentsOnly && visibleMachines.filter((machine) => machine.action_required === "connect").map((machine) => <section key={machine.id} className="sidebar-alone-pc" aria-label={machine.name}>
        <p className="sidebar-alone-pc-name">{machine.name}</p>
        <MachineActionNotice machine={machine} onSetup={props.onSetup} />
      </section>)}
-@@ -410,6 +425,21 @@ export function MachineSidebar(props: Props) {
+     {!hideAgentsList && (settings.agentGroups || agentsOnly) && !workspacesOnly && agentList}
+     {!hideAgentsList && settings.agentGroups && !workspacesOnly && !agentsOnly && <SidebarSplit shell={shell} order={order} split={splits[order]} controls={agentsListId} onSplit={changeSplit} onFold={foldSections} />}
+     <section className="pcs-sidebar" aria-label={t("PCs")}>
+       <div ref={machineList} className="machine-list relative min-h-0 scroll-pb-4 overflow-y-auto overscroll-contain" id={listId} aria-label={t("PCs and workspaces")}>
          <p className={noMatchWords === null ? "visually-hidden" : "tree-state sidebar-filter-empty"} role="status">{noMatchWords}</p>
          {pcRows}
-         {ownMenu.stopError !== null && <p className="sidebar-inline-error" role="alert">{ownMenu.stopError}</p>}
 +        {!props.watching && offlineMachines.length > 0 && !filter.active && (
 +          <div className="machine-offline-retry">
 +            <button
@@ -121,5 +121,5 @@
 +          </div>
 +        )}
        </div>
-       {/* part of the PC section, so the split below measures it with the PCs (SidebarSplit.tsx) */}
-       {!agentsOnly && props.afterPcs}
+     </section>
+     {!hideAgentsList && !settings.agentGroups && !workspacesOnly && !agentsOnly && <SidebarSplit shell={shell} order={order} split={splits[order]} controls={listId} onSplit={changeSplit} onFold={foldSections} />}

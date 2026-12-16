@@ -1,6 +1,6 @@
---- scripts/plugin.ts.orig	2026-12-04 22:55:00 UTC
-+++ scripts/plugin.ts
-@@ -450,6 +450,6 @@ function startedAfter(birth: string, time: number): bo
+--- apps/cli/plugin-record.ts.orig	2026-12-16 04:55:00 UTC
++++ apps/cli/plugin-record.ts
+@@ -65,6 +65,6 @@ function startedAfter(birth: string, time: number): bo
  function startedAfter(birth: string, time: number): boolean {
    if (process.platform === "win32") return Number(birth) > time;
 -  if (process.platform === "darwin") {

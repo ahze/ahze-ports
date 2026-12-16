@@ -1,20 +1,24 @@
---- src/lib/settings.ts.orig	2026-12-11 23:35:00 UTC
-+++ src/lib/settings.ts
-@@ -365,42 +365,42 @@ export const SETTING_SCOPE = {
+--- apps/web/src/lib/settings.ts.orig	2026-12-16 04:55:00 UTC
++++ apps/web/src/lib/settings.ts
+@@ -127,45 +127,45 @@ export const SETTING_SCOPE = {
    theme: "shared", palette: "shared", darkTheme: "shared", lightTheme: "shared", markdownStyle: "shared", language: "shared", sidebarRows: "shared", agentOrder: "shared",
-   agentMarks: "shared", agentLocks: "shared", lockedAgents: "shared", opencodeParentEnds: "shared", ompHeldFiles: "shared", restoreReplacedServer: "shared", restoreLostScreen: "shared", agentNamedGroups: "shared", agentGroupNames: "shared", agentGroupOf: "shared", autoSendQueued: "shared", autoTabNames: "shared", showThinking: "shared", quickReplies: "shared", builtInBrowser: "shared", browserBlockedSites: "shared",
+   agentMarks: "shared", agentLocks: "shared", lockedAgents: "shared", opencodeParentEnds: "shared", ompHeldFiles: "shared", restoreReplacedServer: "shared", restoreLostScreen: "shared", agentNamedGroups: "shared", agentGroupNames: "shared", agentGroupOf: "shared", autoSendQueued: "shared", autoTabNames: "shared", showThinking: "shared", quickReplies: "shared",
    showQuickReplies: "shared", showUsage: "shared", usageCount: "shared",
--  usageGlance: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "device", suggestionChip: "device",
+-  usageGlance: "shared", usageSort: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "device", suggestionChip: "device",
 -  terminalInputMode: "device", keyBarExtras: "device", keyBarItems: "device", keyBarCustomItems: "device", keyBarOwnKeys: "device", keyBarRevision: "device", keyBarCustomStyle: "device", shortcutOverrides: "device", herdrPrefixKeys: "device", density: "device", phoneTabs: "device",
 -  terminalFontSize: "device",
 -  terminalWheelSpeed: "device", terminalFontFamily: "device", paneClipboard: "device", releasePaneAway: "device",
 -  terminalImages: "device",
--  terminalAttachButton: "device",
-+  usageGlance: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "shared", suggestionChip: "shared",
++  usageGlance: "shared", usageSort: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "shared", suggestionChip: "shared",
 +  terminalInputMode: "device", keyBarExtras: "device", keyBarItems: "device", keyBarCustomItems: "device", keyBarOwnKeys: "device", keyBarRevision: "device", keyBarCustomStyle: "device", shortcutOverrides: "shared", herdrPrefixKeys: "shared", density: "shared", phoneTabs: "device",
 +  terminalFontSize: "shared",
 +  terminalWheelSpeed: "shared", terminalFontFamily: "shared", paneClipboard: "shared", releasePaneAway: "device",
 +  terminalImages: "shared",
+   terminalScrollbackMb: "device",
+   predictiveEcho: "device",
+   predictiveEchoUnderline: "device",
+   terminalRenderer: "device",
+-  terminalAttachButton: "device",
 +  terminalAttachButton: "shared",
    terminalKeyboardOnRequest: "device",
    terminalFoldKeyBar: "device",
@@ -27,7 +31,6 @@
    followHerdrFocus: "device",
 -  codexDrag: "device",
 +  codexDrag: "shared",
-   memoryNotes: "device",
    sidebarPeek: "device",
 -  sidebarBackgroundWorkspaces: "device",
 -  chatFontSize: "device", chatFontFamily: "device", fileFontSize: "device", fileFontBase: "device", uiFontSize: "device", uiFontFamily: "device", chatWidth: "device", enterSends: "device",

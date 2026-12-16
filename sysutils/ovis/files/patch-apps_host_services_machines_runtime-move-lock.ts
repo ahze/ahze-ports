@@ -1,5 +1,5 @@
---- server/runtime-move-lock.ts.orig	2026-11-27 00:00:00 UTC
-+++ server/runtime-move-lock.ts
+--- apps/host/services/machines/runtime-move-lock.ts.orig	2026-12-16 04:55:00 UTC
++++ apps/host/services/machines/runtime-move-lock.ts
 @@ -49,16 +49,17 @@ type Flock = { flock(fd: number, operation: number): n
  type Flock = { flock(fd: number, operation: number): number; errno(): number };
  const LOCK_EX = 2, LOCK_NB = 4;

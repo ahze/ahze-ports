@@ -1,6 +1,6 @@
 PORTNAME=	ovis
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.16
+DISTVERSION=	0.5.17
 CATEGORIES=	sysutils
 
 MAINTAINER=	ahze@FreeBSD.org
@@ -53,18 +53,19 @@ post-build:
 	cd ${WRKSRC} && ${SETENV} ${BUN_ENV} ${LOCALBASE}/bin/bun run build
 	cd ${WRKSRC} && ${SETENV} ${BUN_ENV} ${LOCALBASE}/bin/bun -e ' \
 		import { readFileSync, mkdirSync, writeFileSync } from "node:fs"; \
-		import { join } from "node:path"; \
+		import { basename, join } from "node:path"; \
 		import { buildIntegration } from "./scripts/install-gjc-integration.ts"; \
 		const out = process.argv[1]; \
 		const statusline = Object.fromEntries( \
-			["statusline-context.ts", "statusline-capture.ts"] \
-				.map((n) => [n, readFileSync(join("server", n), "utf8")]) \
+			["apps/host/agents/claude/statusline-context.ts", "apps/host/agents/claude/statusline-capture.ts"] \
+				.map((f) => [basename(f), readFileSync(f, "utf8")]) \
 		); \
 		const r = Bun.spawnSync([ \
 			process.execPath, "build", "--compile", "--minify", "--bytecode", \
-			"--format=esm", "--no-compile-autoload-bunfig", "--no-compile-autoload-dotenv", \
+			"--format=esm", "--entry-naming", "[name].[ext]", \
+			"--no-compile-autoload-bunfig", "--no-compile-autoload-dotenv", \
 			"--define", "OVIS_STATUSLINE_SOURCES=" + JSON.stringify(statusline), \
-			"server/main.ts", "server/file-worker.ts", "--outfile", join(out, "ovis-server"), \
+			"apps/cli/main.ts", "apps/host/file-worker.ts", "--outfile", join(out, "ovis-server"), \
 		], { stdin: "ignore", stdout: "inherit", stderr: "inherit" }); \
 		if (r.exitCode !== 0) process.exit(r.exitCode); \
 		mkdirSync(join(out, "integrations"), { recursive: true }); \
