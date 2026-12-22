@@ -3,7 +3,7 @@
 @@ -18,4 +18,38 @@
  .machine-group:not([hidden]) ~ .machine-group:not([hidden]),
  .machine-group:not([hidden]) ~ .machine-header {
-   border-top: var(--hairline) solid var(--border);
+   border-top: var(--hairline) solid var(--border-hairline);
  }
 +
 +.machine-offline-retry {

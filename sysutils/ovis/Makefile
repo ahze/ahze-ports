@@ -1,6 +1,6 @@
 PORTNAME=	ovis
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.17
+DISTVERSION=	0.5.19
 CATEGORIES=	sysutils
 
 MAINTAINER=	ahze@FreeBSD.org
@@ -20,17 +20,23 @@ GH_ACCOUNT=	devswha
 CARGO_CARGOTOML=	${WRKSRC}/crates/pty-sidecar/Cargo.toml
 CARGO_CARGOLOCK=	${WRKSRC}/crates/pty-sidecar/Cargo.lock
 CARGO_INSTALL=		no
-CARGO_CRATES=	itoa-1.0.18 \
+CARGO_CRATES=	bitflags-2.13.2 \
+		errno-0.3.15 \
+		itoa-1.0.18 \
 		libc-0.2.191 \
+		linux-raw-sys-0.12.1 \
 		memchr-2.8.3 \
 		proc-macro2-1.0.107 \
 		quote-1.0.47 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.154 \
+		rustix-1.1.6 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		serde_json-1.0.157 \
 		syn-3.0.9 \
 		unicode-ident-1.0.27 \
+		windows-link-0.2.1 \
+		windows-sys-0.61.2 \
 		zmij-1.0.23
 
 SUB_FILES=	ovis

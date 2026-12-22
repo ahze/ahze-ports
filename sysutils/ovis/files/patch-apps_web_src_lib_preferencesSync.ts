@@ -1,9 +1,10 @@
 --- apps/web/src/lib/preferencesSync.ts.orig	2026-12-16 04:55:00 UTC
 +++ apps/web/src/lib/preferencesSync.ts
-@@ -10,6 +10,6 @@ import { rebasePreferenceList } from "./preferencesLis
+@@ -10,7 +10,7 @@ import { rebasePreferenceList } from "./preferencesLis
  import { rebasePreferenceList } from "./preferencesList.ts";
  import { DEFAULT_THEME } from "./themes.ts";
- import { sharedSettings, useSettings } from "./settings.ts";
+ import { sharedSettings } from "./settings.ts";
+ import { useSettingsStore } from "./settingsSelectors.ts";
 -import type { Settings } from "./settings-model.ts";
 +import { DEFAULT_SETTINGS, type Settings } from "./settings-model.ts";
  import { sanitizeSettings } from "./settings-sanitize.ts";

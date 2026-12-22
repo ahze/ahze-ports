@@ -1,7 +1,7 @@
 --- packages/protocol/preferences.ts.orig	2026-12-16 04:55:00 UTC
 +++ packages/protocol/preferences.ts
 @@ -13,6 +13,13 @@ export const SHARED_SETTING_KEYS = [
-   "usageGlance", "usageSort", "usageOrder", "usageHidden", "claudeLaunchMode", "codexLaunchMode",
+   "usageGlance", "usageSort", "usageSource", "usageOrder", "usageHidden", "claudeLaunchMode", "codexLaunchMode",
    "claudeLaunchModel", "claudeLaunchEffort", "codexLaunchModel", "codexLaunchEffort",
    "piApprovals", "agentPermissions", "agentModels",
    "restoreLostScreen",

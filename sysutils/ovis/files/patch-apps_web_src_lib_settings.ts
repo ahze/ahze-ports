@@ -1,17 +1,18 @@
---- apps/web/src/lib/settings.ts.orig	2026-12-16 04:55:00 UTC
-+++ apps/web/src/lib/settings.ts
-@@ -127,45 +127,45 @@ export const SETTING_SCOPE = {
+--- apps/web/src/lib/settings.ts.orig	2026-12-21 07:31:39.000000000 -0500
++++ apps/web/src/lib/settings.ts	2026-12-21 14:01:12.702584000 -0500
+@@ -129,17 +129,17 @@
    theme: "shared", palette: "shared", darkTheme: "shared", lightTheme: "shared", markdownStyle: "shared", language: "shared", sidebarRows: "shared", agentOrder: "shared",
-   agentMarks: "shared", agentLocks: "shared", lockedAgents: "shared", opencodeParentEnds: "shared", ompHeldFiles: "shared", restoreReplacedServer: "shared", restoreLostScreen: "shared", agentNamedGroups: "shared", agentGroupNames: "shared", agentGroupOf: "shared", autoSendQueued: "shared", autoTabNames: "shared", showThinking: "shared", quickReplies: "shared",
-   showQuickReplies: "shared", showUsage: "shared", usageCount: "shared",
--  usageGlance: "shared", usageSort: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "device", suggestionChip: "device",
+   agentMarks: "shared", agentLocks: "shared", lockedAgents: "shared", pinnedTabs: "shared", opencodeParentEnds: "shared", ompHeldFiles: "shared", restoreReplacedServer: "shared", restoreLostScreen: "shared", agentNamedGroups: "shared", agentGroupNames: "shared", agentGroupOf: "shared", autoSendQueued: "shared", autoTabNames: "shared", showThinking: "shared", quickReplies: "shared",
+   showQuickReplies: "shared", showUsage: "shared", showPullRequests: "shared", usageCount: "shared",
+-  usageGlance: "shared", usageSort: "shared", usageSource: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "device", suggestionChip: "device",
 -  terminalInputMode: "device", keyBarExtras: "device", keyBarItems: "device", keyBarCustomItems: "device", keyBarOwnKeys: "device", keyBarRevision: "device", keyBarCustomStyle: "device", shortcutOverrides: "device", herdrPrefixKeys: "device", density: "device", phoneTabs: "device",
 -  terminalFontSize: "device",
--  terminalWheelSpeed: "device", terminalFontFamily: "device", paneClipboard: "device", releasePaneAway: "device",
--  terminalImages: "device",
-+  usageGlance: "shared", usageSort: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "shared", suggestionChip: "shared",
++  usageGlance: "shared", usageSort: "shared", usageSource: "shared", usageOrder: "shared", usageHidden: "shared", defaultView: "shared", suggestionChip: "shared",
 +  terminalInputMode: "device", keyBarExtras: "device", keyBarItems: "device", keyBarCustomItems: "device", keyBarOwnKeys: "device", keyBarRevision: "device", keyBarCustomStyle: "device", shortcutOverrides: "shared", herdrPrefixKeys: "shared", density: "shared", phoneTabs: "device",
 +  terminalFontSize: "shared",
+   terminalLineHeight: "device",
+-  terminalWheelSpeed: "device", terminalFontFamily: "device", paneClipboard: "device", releasePaneAway: "device",
+-  terminalImages: "device",
 +  terminalWheelSpeed: "shared", terminalFontFamily: "shared", paneClipboard: "shared", releasePaneAway: "device",
 +  terminalImages: "shared",
    terminalScrollbackMb: "device",
@@ -23,10 +24,8 @@
    terminalKeyboardOnRequest: "device",
    terminalFoldKeyBar: "device",
    chatKeyRow: "device",
-   terminalDoubleTapPaste: "device",
-   keyBarHaptics: "device",
-   terminalSecretField: "device",
-   terminalMirrorWrap: "device",
+@@ -150,28 +150,28 @@
+   terminalDisplayMode: "device",
    // a desk that follows herdr's focus must not move a phone open on another pane
    followHerdrFocus: "device",
 -  codexDrag: "device",
@@ -34,12 +33,12 @@
    sidebarPeek: "device",
 -  sidebarBackgroundWorkspaces: "device",
 -  chatFontSize: "device", chatFontFamily: "device", fileFontSize: "device", fileFontBase: "device", uiFontSize: "device", uiFontFamily: "device", chatWidth: "device", enterSends: "device",
--  expandThinking: "device", foldWork: "device",
+-  expandThinking: "device", foldWork: "device", foldUpdates: "device",
 -  composerArtifacts: "device",
 -  composerPasteSend: "device",
 +  sidebarBackgroundWorkspaces: "shared",
 +  chatFontSize: "shared", chatFontFamily: "shared", fileFontSize: "shared", fileFontBase: "shared", uiFontSize: "shared", uiFontFamily: "shared", chatWidth: "shared", enterSends: "shared",
-+  expandThinking: "shared", foldWork: "shared",
++  expandThinking: "shared", foldWork: "shared", foldUpdates: "device",
 +  composerArtifacts: "shared",
 +  composerPasteSend: "shared",
    composerAttachLongPaste: "device",
@@ -67,3 +66,5 @@
 -  wrapCode: "device", editTextFiles: "device", reopenFileOnReturn: "device", diffStyle: "device", fileOpen: "device", filesPanel: "device", webLinks: "device", reuseExternalLinkTab: "device",
 +  wrapCode: "shared", editTextFiles: "shared", reopenFileOnReturn: "shared", diffStyle: "shared", fileOpen: "shared", filesPanel: "shared", webLinks: "shared", reuseExternalLinkTab: "shared",
    claudeLaunchMode: "shared", codexLaunchMode: "shared",
+   claudeLaunchModel: "shared", claudeLaunchEffort: "shared", codexLaunchModel: "shared", codexLaunchEffort: "shared",
+   piApprovals: "shared",
