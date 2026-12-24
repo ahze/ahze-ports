@@ -1,6 +1,6 @@
---- apps/web/src/lib/settings.ts.orig	2026-12-21 07:31:39.000000000 -0500
-+++ apps/web/src/lib/settings.ts	2026-12-21 14:01:12.702584000 -0500
-@@ -129,17 +129,17 @@
+--- apps/web/src/lib/settings.ts.orig	2026-12-22 02:36:57 UTC
++++ apps/web/src/lib/settings.ts
+@@ -129,17 +129,17 @@ export const SETTING_SCOPE = {
    theme: "shared", palette: "shared", darkTheme: "shared", lightTheme: "shared", markdownStyle: "shared", language: "shared", sidebarRows: "shared", agentOrder: "shared",
    agentMarks: "shared", agentLocks: "shared", lockedAgents: "shared", pinnedTabs: "shared", opencodeParentEnds: "shared", ompHeldFiles: "shared", restoreReplacedServer: "shared", restoreLostScreen: "shared", agentNamedGroups: "shared", agentGroupNames: "shared", agentGroupOf: "shared", autoSendQueued: "shared", autoTabNames: "shared", showThinking: "shared", quickReplies: "shared",
    showQuickReplies: "shared", showUsage: "shared", showPullRequests: "shared", usageCount: "shared",
@@ -24,7 +24,7 @@
    terminalKeyboardOnRequest: "device",
    terminalFoldKeyBar: "device",
    chatKeyRow: "device",
-@@ -150,28 +150,28 @@
+@@ -150,28 +150,28 @@ export const SETTING_SCOPE = {
    terminalDisplayMode: "device",
    // a desk that follows herdr's focus must not move a phone open on another pane
    followHerdrFocus: "device",

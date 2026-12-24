@@ -1,6 +1,6 @@
---- apps/host/platform/owner-guard.ts.orig	2026-12-16 04:55:00 UTC
+--- apps/host/platform/owner-guard.ts.orig	2026-12-22 02:36:57 UTC
 +++ apps/host/platform/owner-guard.ts
-@@ -34,12 +34,12 @@ export const guardLibrary: { path: string; posix?(call
+@@ -33,12 +33,12 @@ export const guardLibrary: { path: string; posix?(call
  }
  
  export const guardLibrary: { path: string; posix?(calls: PosixGuardCalls): PosixGuardCalls; windows?(calls: WindowsGuardCalls): WindowsGuardCalls } = {

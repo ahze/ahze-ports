@@ -1,6 +1,7 @@
---- apps/host/platform/held-open.ts.orig	2026-12-16 04:55:00 UTC
+--- apps/host/platform/held-open.ts.orig	2026-12-22 02:36:57 UTC
 +++ apps/host/platform/held-open.ts
-@@ -70,6 +70,6 @@ export interface Held {
+@@ -69,7 +69,7 @@ export function heldOpenPlatform(platform: NodeJS.Plat
+ }
  
  export function heldOpenPlatform(platform: NodeJS.Platform): boolean {
 -  return platform === "linux" || platform === "darwin" || platform === "win32";
@@ -21,10 +22,17 @@
    return new LinuxHeld(openSync(path, walk ? WALK_FLAGS : DIRECTORY_FLAGS), walk);
  }
  
-@@ -346,6 +352,169 @@ class DarwinHeld extends DescriptorHeld {
-     }
-   }
- }
+@@ -339,6 +345,169 @@ class DarwinHeld extends DescriptorHeld {
+           return names;
+         }
+         const name = new CString(entry, DARWIN_DIRENT_NAME_OFFSET).toString();
++        if (name !== "." && name !== "..") names.push(name);
++      }
++    } finally {
++      symbols.closedir(dir);
++    }
++  }
++}
 +
 +const FREEBSD_O_CLOEXEC = 0x10_0000;
 +const FREEBSD_O_EXEC = 0x4_0000;
@@ -181,13 +189,6 @@
 +          return names;
 +        }
 +        const name = new CString(entry, FREEBSD_DIRENT_NAME_OFFSET).toString();
-+        if (name !== "." && name !== "..") names.push(name);
-+      }
-+    } finally {
-+      symbols.closedir(dir);
-+    }
-+  }
-+}
- 
- /** Win32 and NT values for the handles opened (winnt.h, winternl.h). */
- const FILE_LIST_DIRECTORY = 0x1, FILE_READ_DATA = 0x1, FILE_TRAVERSE = 0x20, FILE_READ_ATTRIBUTES = 0x80, SYNCHRONIZE = 0x10_0000;
+         if (name !== "." && name !== "..") names.push(name);
+       }
+     } finally {

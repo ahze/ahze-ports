@@ -1,7 +1,6 @@
---- apps/web/src/components/Machines.css.orig	2026-12-16 04:55:00 UTC
+--- apps/web/src/components/Machines.css.orig	2026-12-22 02:36:57 UTC
 +++ apps/web/src/components/Machines.css
-@@ -18,4 +18,38 @@
- .machine-group:not([hidden]) ~ .machine-group:not([hidden]),
+@@ -19,3 +19,37 @@
  .machine-group:not([hidden]) ~ .machine-header {
    border-top: var(--hairline) solid var(--border-hairline);
  }

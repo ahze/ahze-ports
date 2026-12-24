@@ -1,6 +1,6 @@
---- apps/host/platform/directory-entries.ts.orig	2026-12-16 04:55:00 UTC
+--- apps/host/platform/directory-entries.ts.orig	2026-12-22 02:36:57 UTC
 +++ apps/host/platform/directory-entries.ts
-@@ -7,8 +7,9 @@ function openPosix() {
+@@ -6,8 +6,9 @@ function openPosix() {
  
  function openPosix() {
    const mac = process.platform === "darwin";
@@ -11,7 +11,7 @@
    const open = (library: string) => dlopen(library, {
      opendir: { args: [ptr], returns: ptr },
      closedir: { args: [ptr], returns: int },
-@@ -17,16 +18,16 @@ function openPosix() {
+@@ -16,16 +17,16 @@ function openPosix() {
    }).symbols;
    let api: ReturnType<typeof open>;
    try {

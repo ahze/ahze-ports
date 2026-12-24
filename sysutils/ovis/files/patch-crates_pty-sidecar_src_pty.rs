@@ -1,6 +1,6 @@
---- crates/pty-sidecar/src/pty.rs.orig	2026-12-16 21:25:00 UTC
+--- crates/pty-sidecar/src/pty.rs.orig	2026-12-22 02:36:57 UTC
 +++ crates/pty-sidecar/src/pty.rs
-@@ -19,8 +19,11 @@ fn check(rc: libc::c_int) -> io::Result<libc::c_int> {
+@@ -28,8 +28,11 @@ fn termios() -> libc::termios {
  fn termios() -> libc::termios {
      // SAFETY: termios is plain C data, for which all zero bytes is a valid value
      let mut term: libc::termios = unsafe { std::mem::zeroed() };
@@ -14,7 +14,7 @@
      term.c_oflag = libc::OPOST | libc::ONLCR;
      term.c_cflag = libc::CREAD | libc::CS8 | libc::HUPCL;
      term.c_lflag = libc::ICANON
-@@ -49,7 +53,7 @@ fn termios() -> libc::termios {
+@@ -58,7 +61,7 @@ fn termios() -> libc::termios {
      cc[libc::VDISCARD] = 15;
      cc[libc::VMIN] = 1;
      cc[libc::VTIME] = 0;

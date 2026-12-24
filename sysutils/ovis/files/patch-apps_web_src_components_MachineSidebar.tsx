@@ -1,6 +1,6 @@
---- apps/web/src/components/MachineSidebar.tsx.orig	2026-12-21 07:31:39.000000000 -0500
-+++ apps/web/src/components/MachineSidebar.tsx	2026-12-21 13:55:34.054052000 -0500
-@@ -139,7 +139,15 @@
+--- apps/web/src/components/MachineSidebar.tsx.orig	2026-12-22 02:36:57 UTC
++++ apps/web/src/components/MachineSidebar.tsx
+@@ -139,7 +139,15 @@ export function MachineSidebar(props: Props) {
      if (branches.size === 0) next.delete(machineId); else next.set(machineId, branches);
      return next;
    }), []);
@@ -17,7 +17,7 @@
  
    const [addExit] = useState(() => addPcExit({ nativeApp: inNativeApp(), relayShell: shellMode() === "relay", pathname: window.location.pathname }));
    const page = usePagePcs();
-@@ -165,7 +173,7 @@
+@@ -165,7 +173,7 @@ export function MachineSidebar(props: Props) {
    });
    const { rowOf: linkRow, ...shellPcs } = useLinkPcs(listedPcs);
    // A browser tree or its saved watch row stays where the user left it through a failed check.
@@ -26,7 +26,7 @@
      if (page.others && !relayPage && (otherPcServer(machine.id) !== null || (machine.view_only && machine.relay))) return false;
      return machineRow(machine).word === "off";
    });
-@@ -174,10 +182,10 @@
+@@ -174,10 +182,10 @@ export function MachineSidebar(props: Props) {
    const [offOpen, setOffOpen] = useState(false);
    // two PCs of one name, among the PCs this list draws, are told apart by the start of their relay IDs
    const tails = useMemo(() => nameTails([
@@ -39,7 +39,7 @@
    // the lone host goes unnamed only while it is drawn without its header: beside other PCs its name is shown, and found
    // a lost carrier is told on the PC's row, so the lone PC keeps it while it lasts
    const headerless = loneHost !== null && shellPcs.pcs.length === 0 && page.accountPcs.length === 0 && !props.carrierLost;
-@@ -199,7 +207,7 @@
+@@ -199,7 +207,7 @@ export function MachineSidebar(props: Props) {
    const agentTree = showsWorkspaceTree(settings);
    const firstLines = useSyncExternalStore(subscribeTabLabels, shownTabLabels, shownTabLabels);
    const autoLabels = settings.autoTabNames ? firstLines : EMPTY_TAB_LABELS;
@@ -48,7 +48,7 @@
    const filter = useMemo(() => sidebarFilter(query, searched, { machineId: props.selectedMachineId, paneId: props.selectedPaneId }, t, branchLabels, unnamed, agentTree, autoLabels), [query, searched, props.selectedMachineId, props.selectedPaneId, t, branchLabels, unnamed, agentTree, autoLabels]);
    const filterView = useMemo(() => ({ filter, reportBranches }), [filter, reportBranches]);
    const shell = useRef<HTMLDivElement>(null);
-@@ -369,7 +377,7 @@
+@@ -369,7 +377,7 @@ export function MachineSidebar(props: Props) {
    };
    useEffect(() => { if (!drawerOpen) { setQuery(""); setFilterAsked(false); } }, [drawerOpen]);
    const loadingWords = useAnnouncedText(props.machines.length === 0 ? t("Loading PCs…") : null);
@@ -57,7 +57,7 @@
    // the switch atop the sidebar, when Settings → Appearance turns it on: both lists as before, or one of them
    // alone at full height; null while it is off
    const lists = shownSidebarLists(settings);
-@@ -377,13 +385,13 @@
+@@ -377,13 +385,13 @@ export function MachineSidebar(props: Props) {
    const workspacesOnly = lists === "workspaces";
    // the + opens the new-tab dialog for the open agent's workspace, the same target as that workspace row's New tab with agent… (explicit,
    // so it also works while the inbox is shown): none while nothing on a connected PC is open, or the device only watches
@@ -75,7 +75,7 @@
    // a filter reaches into the fold: a PC that is off and matches shows, and the filter hides the rest as anywhere else
    const offShown = offOpen || filter.active;
    // another PC the page opens itself is driven or watched as that PC admitted this device, whatever the page's PC did
-@@ -423,7 +431,14 @@
+@@ -423,7 +431,14 @@ export function MachineSidebar(props: Props) {
      () => (props.onOpenWorkspacePr ? { onOpenWorkspacePr: props.onOpenWorkspacePr } : null),
      [props.onOpenWorkspacePr],
    );
@@ -91,7 +91,7 @@
    return <SidebarPullRequestsContext.Provider value={pullRequestsContext}><SidebarActivityProvider value={activity}><SidebarFilterProvider value={filterView}><div ref={shell} className={`sidebar-shell${agentsOnly ? " is-agents-only" : workspacesOnly ? " is-workspaces-only" : order === "agents" ? " is-agents-first" : ""}${hideAgentsList ? " is-agents-list-hidden" : ""}`} onBlur={onSidebarBlur} onKeyDown={stepRows}>
      {lists !== null && <div className="sidebar-lists">
        <div className="sidebar-lists-options" role="group" aria-label={t("Sidebar lists")}>
-@@ -448,7 +463,7 @@
+@@ -448,7 +463,7 @@ export function MachineSidebar(props: Props) {
      {agentsOnly && <p className={noMatchWords === null ? "visually-hidden" : "tree-state sidebar-filter-empty"} role="status">{noMatchWords}</p>}
      {agentsOnly && signInNotice}
      {/* a PC waiting for its first Connect has no notice but its row's (machineNotice.ts), out of sight here: it stands above the agents */}
@@ -100,7 +100,7 @@
        <p className="sidebar-alone-pc-name">{machine.name}</p>
        <MachineActionNotice machine={machine} onSetup={props.onSetup} />
      </section>)}
-@@ -458,6 +473,21 @@
+@@ -458,6 +473,21 @@ export function MachineSidebar(props: Props) {
        <div ref={machineList} className="machine-list relative min-h-0 scroll-pb-4 overflow-y-auto overscroll-contain" id={listId} aria-label={t("PCs and workspaces")}>
          <p className={noMatchWords === null ? "visually-hidden" : "tree-state sidebar-filter-empty"} role="status">{noMatchWords}</p>
          {pcRows}
