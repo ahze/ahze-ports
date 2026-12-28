@@ -1,4 +1,4 @@
-TIMESTAMP = 1798214895
+TIMESTAMP = 1798304087
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/ahash-0.8.17.crate) = ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860
@@ -1215,5 +1215,5 @@ SHA256 (rust/crates/zstd-safe-7.4.2.crate) = df2575690b2a3eccad509fe7898cdde32a5
 SIZE (rust/crates/zstd-safe-7.4.2.crate) = 49217
 SHA256 (rust/crates/zstd-sys-2.2.1+zstd.1.6.0.crate) = f2942abde77c8e89708627091e1001f664c8f50e4979ca99d0d30a4ee5f40127
 SIZE (rust/crates/zstd-sys-2.2.1+zstd.1.6.0.crate) = 810986
-SHA256 (nicosuave-memex-v0.43.1_GH0.tar.gz) = 01be2309e6ad8075763251a028a63887f971e5f1a51ca5c6610ea7fcece910bf
-SIZE (nicosuave-memex-v0.43.1_GH0.tar.gz) = 3303841
+SHA256 (nicosuave-memex-v0.43.5_GH0.tar.gz) = 4efe21f49b919126a72914313106e9c2c44352337ff6e77ce4e0b84adb1dabc6
+SIZE (nicosuave-memex-v0.43.5_GH0.tar.gz) = 3309882
