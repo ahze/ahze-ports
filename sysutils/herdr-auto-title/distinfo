@@ -1,5 +1,5 @@
-TIMESTAMP = 1797032053
-SHA256 (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.26.1_GH0/go.mod) = f0171c5ddde9d62a514c4255d4843ef0f221bb20b9d69062588f88d8633c6b48
-SIZE (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.26.1_GH0/go.mod) = 658
-SHA256 (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.26.1_GH0/kryptamine-herdr-auto-title-v0.26.1_GH0.tar.gz) = caf9fc5d35da4a941af737348df99042ccb9ddd5cf6bf8b7cc7fdf38ce75bd4d
-SIZE (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.26.1_GH0/kryptamine-herdr-auto-title-v0.26.1_GH0.tar.gz) = 2076685
+TIMESTAMP = 1798490772
+SHA256 (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.27.0_GH0/go.mod) = 36bdcff333dfff2e3348a8a2e44cb83ffda3cd610234f33220a43da2b81bbead
+SIZE (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.27.0_GH0/go.mod) = 593
+SHA256 (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.27.0_GH0/kryptamine-herdr-auto-title-v0.27.0_GH0.tar.gz) = b86c2683fe380c67678621c90d0f2d2af79286e10935ba99157d2b882f111e7d
+SIZE (go/sysutils_herdr-auto-title/kryptamine-herdr-auto-title-v0.27.0_GH0/kryptamine-herdr-auto-title-v0.27.0_GH0.tar.gz) = 2088480

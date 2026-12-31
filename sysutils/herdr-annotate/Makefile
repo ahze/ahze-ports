@@ -1,5 +1,5 @@
 PORTNAME=	herdr-annotate
-DISTVERSION=	0.26.1
+DISTVERSION=	0.27.1
 CATEGORIES=	sysutils
 
 MAINTAINER=	ahze@FreeBSD.org
@@ -17,7 +17,7 @@ RUN_DEPENDS=	bash:shells/bash \
 USES=		cargo shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	plannotator
-GH_TAGNAME=	43841a585b1f771ae30527d8c08fd1532cf2e74a
+GH_TAGNAME=	afc107ef98c1b153141945a8fbf759941e394a87
 SHEBANG_FILES=	scripts/plannotator-tui.sh
 
 CARGO_SRC_SUBDIR=	rust
