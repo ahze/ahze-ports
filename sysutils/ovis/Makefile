@@ -1,7 +1,6 @@
 PORTNAME=	ovis
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.19
-PORTREVISION=	1
+DISTVERSION=	0.6.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	ahze@FreeBSD.org
@@ -61,7 +60,7 @@ post-build:
 	cd ${WRKSRC} && ${SETENV} ${BUN_ENV} ${LOCALBASE}/bin/bun -e ' \
 		import { readFileSync, mkdirSync, writeFileSync } from "node:fs"; \
 		import { basename, join } from "node:path"; \
-		import { buildIntegration } from "./scripts/install-gjc-integration.ts"; \
+		import { buildPiIntegration } from "./scripts/install-pi-integration.ts"; \
 		const out = process.argv[1]; \
 		const statusline = Object.fromEntries( \
 			["apps/host/agents/claude/statusline-context.ts", "apps/host/agents/claude/statusline-capture.ts"] \
@@ -76,17 +75,14 @@ post-build:
 		], { stdin: "ignore", stdout: "inherit", stderr: "inherit" }); \
 		if (r.exitCode !== 0) process.exit(r.exitCode); \
 		mkdirSync(join(out, "integrations"), { recursive: true }); \
-		writeFileSync(join(out, "integrations", "gjc.js"), await buildIntegration("gjc", "bun")); \
-		writeFileSync(join(out, "integrations", "pi-ask.js"), await buildIntegration("pi-ask", "node")); \
-		for (const name of ["install-gjc-integration", "install-pi-integration"]) { \
-			const b = await Bun.build({ \
-				entrypoints: [join("scripts", name + ".ts")], \
-				target: "bun", format: "esm", \
-				outdir: join(out, "scripts"), naming: name + ".js", \
-				external: ["@earendil-works/pi-ai"], \
-			}); \
-			if (!b.success) { console.error(b.logs); process.exit(1); } \
-		} \
+		writeFileSync(join(out, "integrations", "pi-ask.js"), await buildPiIntegration()); \
+		const b = await Bun.build({ \
+			entrypoints: [join("scripts", "install-pi-integration.ts")], \
+			target: "bun", format: "esm", \
+			outdir: join(out, "scripts"), naming: "install-pi-integration.js", \
+			external: ["@earendil-works/pi-ai"], \
+		}); \
+		if (!b.success) { console.error(b.logs); process.exit(1); } \
 	' ${WRKDIR}/ovis-out
 
 do-install:
